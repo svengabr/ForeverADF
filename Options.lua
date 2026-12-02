@@ -39,7 +39,8 @@ local function Tooltip(frame, title, text)
 	frame:SetScript("OnLeave", GameTooltip_Hide)
 end
 
-local function Check(parent, key, text, x, y, tooltip)
+-- onChange: runs instead of ns.Refresh when the option needs more than a redraw.
+local function Check(parent, key, text, x, y, tooltip, onChange)
 	local box = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
 	box:SetSize(24, 24)
 	box:SetPoint("TOPLEFT", x, y)
@@ -49,7 +50,7 @@ local function Check(parent, key, text, x, y, tooltip)
 	box:SetHitRectInsets(0, -math.min(box.label:GetStringWidth() or 0, 200), 0, 0)
 	box:SetScript("OnClick", function(self)
 		ns.db[key] = self:GetChecked() and true or false
-		ns.Refresh()
+		if onChange then onChange() else ns.Refresh() end
 	end)
 	if tooltip then Tooltip(box, text, tooltip) end
 	checks[key] = box
@@ -142,6 +143,7 @@ local function DebuffRow(parent, index)
 		if not entry then return end
 		GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT", COLUMN_WIDTH - 30, 0)
 		GameTooltip:SetText(entry.label, 1, 0.82, 0)
+		for _, member in ipairs(entry.members or {}) do GameTooltip:AddLine(member, 0.8, 0.8, 0.8) end
 		if entry.custom then GameTooltip:AddLine(L["Your own entry. Right-click to remove it."], 1, 1, 1, true) end
 		GameTooltip:Show()
 	end)
@@ -190,9 +192,16 @@ local function Build()
 		{ "hideNoTarget", L["Hide without a target"] },
 		{ "locked", L["Lock position"] },
 		{ "clickThrough", L["Click-through"], L["The frame ignores the mouse: no tooltips, no moving."] },
+		{ "mergeAP", L["One icon for attack power debuffs"],
+			L["%s share one icon. It lights up when any of them is on the target."]:format(ns.APGroupNames()),
+			function()
+				ns.BuildIndex()
+				ns.Refresh()
+				ns.RefreshOptions()
+			end },
 	}
 	for _, def in ipairs(displayChecks) do
-		Check(window, def[1], def[2], x, y, def[3])
+		Check(window, def[1], def[2], x, y, def[3], def[4])
 		y = y - 24
 	end
 	y = y - 8

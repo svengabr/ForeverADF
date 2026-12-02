@@ -52,6 +52,9 @@ T.deDE = {
 	["Your own entry. Right-click to remove it."] = "Dein eigener Eintrag. Rechtsklick entfernt ihn.",
 	["Reset position"] = "Position zurücksetzen",
 	["Close"] = "Schließen",
+	["Attack power reduction"] = "Angriffskraft-Senkung",
+	["One icon for attack power debuffs"] = "Ein Symbol für Angriffskraft-Debuffs",
+	["%s share one icon. It lights up when any of them is on the target."] = "%s teilen sich ein Symbol. Es leuchtet, sobald einer davon auf dem Ziel ist.",
 }
 
 T.frFR = {
@@ -95,6 +98,9 @@ T.frFR = {
 	["Your own entry. Right-click to remove it."] = "Votre propre entrée. Clic droit pour la retirer.",
 	["Reset position"] = "Réinitialiser la position",
 	["Close"] = "Fermer",
+	["Attack power reduction"] = "Réduction de puissance d'attaque",
+	["One icon for attack power debuffs"] = "Une icône : puissance d'attaque",
+	["%s share one icon. It lights up when any of them is on the target."] = "%s partagent une icône. Elle s'allume dès que l'un d'eux est sur la cible.",
 }
 
 T.esES = {
@@ -138,6 +144,9 @@ T.esES = {
 	["Your own entry. Right-click to remove it."] = "Tu propia entrada. Clic derecho para eliminarla.",
 	["Reset position"] = "Restablecer posición",
 	["Close"] = "Cerrar",
+	["Attack power reduction"] = "Reducción de poder de ataque",
+	["One icon for attack power debuffs"] = "Un icono: poder de ataque",
+	["%s share one icon. It lights up when any of them is on the target."] = "%s comparten un icono. Se enciende en cuanto uno de ellos está en el objetivo.",
 }
 T.esMX = T.esES
 
@@ -182,6 +191,9 @@ T.ptBR = {
 	["Your own entry. Right-click to remove it."] = "Sua própria entrada. Clique direito para removê-la.",
 	["Reset position"] = "Redefinir posição",
 	["Close"] = "Fechar",
+	["Attack power reduction"] = "Redução de poder de ataque",
+	["One icon for attack power debuffs"] = "Um ícone: poder de ataque",
+	["%s share one icon. It lights up when any of them is on the target."] = "%s compartilham um ícone. Ele acende assim que um deles está no alvo.",
 }
 
 T.ruRU = {
@@ -225,6 +237,9 @@ T.ruRU = {
 	["Your own entry. Right-click to remove it."] = "Ваша собственная запись. Щёлкните правой кнопкой, чтобы удалить.",
 	["Reset position"] = "Сбросить положение",
 	["Close"] = "Закрыть",
+	["Attack power reduction"] = "Снижение силы атаки",
+	["One icon for attack power debuffs"] = "Один значок: сила атаки",
+	["%s share one icon. It lights up when any of them is on the target."] = "%s делят один значок. Он загорается, когда любой из них есть на цели.",
 }
 
 local strings = T[GetLocale()]

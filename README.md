@@ -12,6 +12,7 @@ It is a small grid of icons. An icon is lit while the debuff is on your target a
 
 - If your target is friendly, the frame shows what that player is attacking. A healer who has the tank targeted sees the boss's debuffs.
 - You pick which debuffs are tracked, how big the icons are and how many sit in a row. Anything that isn't in the list you add by spell ID.
+- Demoralizing Shout, Demoralizing Roar and Curse of Weakness can share one icon, which lights up when any of them is on the target.
 - The frame can hide itself out of combat, outside of a group or without a target.
 
 Type `/adf` for the options. To move the frame, hold Shift and drag it. `/adf show`, `/adf hide`, `/adf lock` and `/adf reset` do what they say.

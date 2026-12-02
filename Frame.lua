@@ -85,6 +85,7 @@ function ns.CreateHUD()
 		if not entry then return end
 		GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
 		GameTooltip:SetText(entry.label, 1, 0.82, 0)
+		for _, member in ipairs(entry.members or {}) do GameTooltip:AddLine(member, 0.8, 0.8, 0.8) end
 		GameTooltip:AddLine(L["Lit: on the target. Dark: missing."], 1, 1, 1, true)
 		if not ns.db.locked then GameTooltip:AddLine(L["Shift + drag: move"], 0.5, 0.8, 1) end
 		GameTooltip:Show()
