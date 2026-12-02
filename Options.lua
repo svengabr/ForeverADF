@@ -192,14 +192,17 @@ local function Build()
 		{ "hideNoTarget", L["Hide without a target"] },
 		{ "locked", L["Lock position"] },
 		{ "clickThrough", L["Click-through"], L["The frame ignores the mouse: no tooltips, no moving."] },
-		{ "mergeAP", L["One icon for attack power debuffs"],
-			L["%s share one icon. It lights up when any of them is on the target."]:format(ns.APGroupNames()),
-			function()
-				ns.BuildIndex()
-				ns.Refresh()
-				ns.RefreshOptions()
-			end },
 	}
+	local function Regroup()
+		ns.BuildIndex()
+		ns.Refresh()
+		ns.RefreshOptions()
+	end
+	local groupChecks = { mergeArmor = L["One icon for Sunder/Expose Armor"], mergeAP = L["One icon for attack power debuffs"] }
+	for _, group in ipairs(ns.GROUPS) do
+		displayChecks[#displayChecks + 1] = { group.option, groupChecks[group.option],
+			L["%s share one icon. It lights up when any of them is on the target."]:format(ns.GroupNames(group)), Regroup }
+	end
 	for _, def in ipairs(displayChecks) do
 		Check(window, def[1], def[2], x, y, def[3], def[4])
 		y = y - 24

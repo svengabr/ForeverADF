@@ -24,16 +24,21 @@ local DEFAULTS = {
 	hideNoTarget = false,
 	locked = false,
 	clickThrough = false,
-	mergeAP = false, -- one icon for the attack power debuffs (ns.AP_GROUP)
+	mergeAP = false, -- one icon for the attack power debuffs (ns.GROUPS)
+	mergeArmor = false, -- one icon for Sunder Armor and Expose Armor (ns.GROUPS)
 	debuffs = {}, -- [key] = true/false, overrides the default of the entry
 	custom = {}, -- list of { id = number }: the player's own debuffs
 }
 
 local QUESTION_MARK = "Interface\\Icons\\INV_Misc_QuestionMark"
 
--- With the option mergeAP these built-in debuffs share one icon: a single slot of the aura container lists the
--- spell ids of all of them, and the client lights it with whichever is on the unit.
-ns.AP_GROUP = { key = "apreduction", members = { "demoshout", "demoroar", "cow" } }
+-- Built-in debuffs that can share one icon, each group behind its own option: a single slot of the aura container
+-- lists the spell ids of all members, and the client lights it with whichever is on the unit.
+ns.GROUPS = {
+	{ option = "mergeArmor", key = "armorreduction", label = "Armor reduction", members = { "sunder", "expose" } },
+	{ option = "mergeAP", key = "apreduction", label = "Attack power reduction",
+		members = { "demoshout", "demoroar", "cow" } },
+}
 
 -------------------------------------------------------------------------------
 -- Utilities
@@ -127,33 +132,34 @@ function ns.BuildIndex()
 		end
 	end
 
-	if ns.db.mergeAP then
-		local group = ns.AP_GROUP
-		local merged = { key = group.key, default = true, ids = {}, members = {} }
-		local at
-		for _, memberKey in ipairs(group.members) do
-			local member = byKey[memberKey]
-			if member then
-				for index, entry in ipairs(entries) do
-					if entry == member then
-						at = math.min(at or index, index)
-						table.remove(entries, index)
-						break
+	for _, group in ipairs(ns.GROUPS) do
+		if ns.db[group.option] then
+			local merged = { key = group.key, default = true, ids = {}, members = {} }
+			local at
+			for _, memberKey in ipairs(group.members) do
+				local member = byKey[memberKey]
+				if member then
+					for index, entry in ipairs(entries) do
+						if entry == member then
+							at = math.min(at or index, index)
+							table.remove(entries, index)
+							break
+						end
+					end
+					byKey[memberKey] = nil
+					merged.icon = merged.icon or member.icon
+					merged.members[#merged.members + 1] = member.label
+					for _, id in ipairs(member.ids) do
+						merged.ids[#merged.ids + 1] = id
+						idOwner[id] = group.key
 					end
 				end
-				byKey[memberKey] = nil
-				merged.icon = merged.icon or member.icon
-				merged.members[#merged.members + 1] = member.label
-				for _, id in ipairs(member.ids) do
-					merged.ids[#merged.ids + 1] = id
-					idOwner[id] = group.key
-				end
 			end
-		end
-		if at then
-			merged.label = L["Attack power reduction"]
-			table.insert(entries, at, merged)
-			byKey[group.key] = merged
+			if at then
+				merged.label = L[group.label]
+				table.insert(entries, at, merged)
+				byKey[group.key] = merged
+			end
 		end
 	end
 
@@ -183,10 +189,10 @@ function ns.BuildVisible()
 	ns.visible = visible
 end
 
--- Client names of the debuffs in ns.AP_GROUP, for the tooltip of the option.
-function ns.APGroupNames()
+-- Client names of the debuffs in a group of ns.GROUPS, for the tooltip of its option.
+function ns.GroupNames(group)
 	local names = {}
-	for _, memberKey in ipairs(ns.AP_GROUP.members) do
+	for _, memberKey in ipairs(group.members) do
 		for _, def in ipairs(ns.Debuffs) do
 			if def.key == memberKey then
 				for _, id in ipairs(def.ids) do
