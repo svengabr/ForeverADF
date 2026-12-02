@@ -169,6 +169,9 @@ function ns.CreateHUD()
 		if unit then
 			local ok = Safe(box, "SetUnit", unit)
 			Safe(box, "SetEnabled", ok)
+			-- SetUnit with the same token is a no-op in the client, so a new mob behind "target" would keep the
+			-- old mob's slots until its next aura change; UpdateAllAuras is the client's refresh for that case
+			if ok and force then Safe(box, "UpdateAllAuras") end
 		else
 			Safe(box, "SetEnabled", false)
 		end
