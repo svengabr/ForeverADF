@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0
+
+- New option "One icon for attack power debuffs": Demoralizing Shout, Demoralizing Roar and Curse of Weakness
+  share one icon, which lights up when any of them is on the target and shows the one that is up.
+- Curse of the Elements is back in the list, with its spell ids on Forever (ranks 1–4).
+- Fixed: after switching targets (Tab and back) the frame showed no debuffs until one changed.
+
 ## 2.1.0
 
 - The addon's creator has a "Forever ADF Creator" line in the tooltip.
