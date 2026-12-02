@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0
+
+- New option "One icon for Sunder/Expose Armor": Sunder Armor and Expose Armor share one icon, which lights up
+  when either is on the target and shows the one that is up.
+
 ## 2.2.0
 
 - New option "One icon for attack power debuffs": Demoralizing Shout, Demoralizing Roar and Curse of Weakness
