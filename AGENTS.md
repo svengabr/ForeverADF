@@ -34,8 +34,9 @@ On Forever only the debuff half of aDF is possible (see "Client facts"), so this
 - In combat a slot frame answers nothing: `IsShown`, `IsVisible`, `GetAlpha`, `GetTexture` of its icon and
   `GetText` of its font strings raise errors, `HookScript("OnShow")` is refused. The addon cannot know in combat
   which debuffs are up. Versions 1.0–1.2 tried (armor total, chat announcements); do not try again.
-- Vanilla spells missing in the Forever client: Curse of the Elements (1490), Curse of Shadow (17862),
-  Ignite (12654).
+- Vanilla spells missing in the Forever client: Curse of Shadow (17862), Ignite (12654). Curse of the Elements
+  has new ids on Forever (ranks 1–4: 440892, 1311676, 1311677, 1311680; Wowhead /forever) and raises all magic
+  damage taken, which seems to replace Curse of Shadow.
 
 ## Rules
 

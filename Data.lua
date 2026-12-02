@@ -21,7 +21,7 @@ ns.Debuffs = {
 		icon = "Spell_Shadow_UnholyStrength", default = true },
 	{ key = "shatter", name = "Armor Shatter", ids = { 16928 }, note = "Annihilator",
 		icon = "INV_Axe_12", default = true },
-	{ key = "coe", name = "Curse of the Elements", ids = { 1490, 11721, 11722 },
+	{ key = "coe", name = "Curse of the Elements", ids = { 440892, 1311676, 1311677, 1311680, 11723, 11724 },
 		icon = "Spell_Shadow_ChillTouch", default = true },
 	{ key = "cos", name = "Curse of Shadow", ids = { 17862, 17937 },
 		icon = "Spell_Shadow_CurseOfAchimonde", default = true },
