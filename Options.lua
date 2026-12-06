@@ -158,7 +158,7 @@ end
 local function Build()
 	window = CreateFrame("Frame", "ForeverADFOptions", UIParent, "BackdropTemplate")
 	window:Hide()
-	window:SetSize(900, 480)
+	window:SetSize(900, 500)
 	window:SetPoint("CENTER")
 	window:SetFrameStrata("DIALOG")
 	window:SetToplevel(true)
@@ -198,7 +198,11 @@ local function Build()
 		ns.Refresh()
 		ns.RefreshOptions()
 	end
-	local groupChecks = { mergeArmor = L["One icon for Sunder/Expose Armor"], mergeAP = L["One icon for attack power debuffs"] }
+	local groupChecks = {
+		mergeArmor = L["One icon for Sunder/Expose Armor"],
+		mergeFaerie = L["One icon for Faerie Fire/Recklessness"],
+		mergeAP = L["One icon for attack power debuffs"],
+	}
 	for _, group in ipairs(ns.GROUPS) do
 		displayChecks[#displayChecks + 1] = { group.option, groupChecks[group.option],
 			L["%s share one icon. It lights up when any of them is on the target."]:format(ns.GroupNames(group)), Regroup }

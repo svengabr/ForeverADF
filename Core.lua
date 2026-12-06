@@ -26,6 +26,7 @@ local DEFAULTS = {
 	clickThrough = false,
 	mergeAP = false, -- one icon for the attack power debuffs (ns.GROUPS)
 	mergeArmor = false, -- one icon for Sunder Armor and Expose Armor (ns.GROUPS)
+	mergeFaerie = false, -- one icon for Faerie Fire and Curse of Recklessness (ns.GROUPS)
 	debuffs = {}, -- [key] = true/false, overrides the default of the entry
 	custom = {}, -- list of { id = number }: the player's own debuffs
 }
@@ -36,6 +37,7 @@ local QUESTION_MARK = "Interface\\Icons\\INV_Misc_QuestionMark"
 -- lists the spell ids of all members, and the client lights it with whichever is on the unit.
 ns.GROUPS = {
 	{ option = "mergeArmor", key = "armorreduction", label = "Armor reduction", members = { "sunder", "expose" } },
+	{ option = "mergeFaerie", key = "faeriecor", label = "Faerie Fire / Recklessness", members = { "faerie", "cor" } },
 	{ option = "mergeAP", key = "apreduction", label = "Attack power reduction",
 		members = { "demoshout", "demoroar", "cow" } },
 }
