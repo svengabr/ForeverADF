@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1
+
+- New languages: Italian, Korean, Simplified Chinese and Traditional Chinese.
+- The addon list shows the name as "aDF - Raid Debuff Tracker".
+
 ## 2.4.0
 
 - New option "One icon for Faerie Fire/Recklessness": Faerie Fire and Curse of Recklessness share one icon, which
