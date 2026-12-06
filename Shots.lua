@@ -12,6 +12,11 @@ local DEMO = {
 	cor = { nil, "1m" },
 	coe = { nil, "4m" },
 	nightfall = { nil, "4" },
+	jotc = { nil, "8" },
+	-- the shared icons of ns.GROUPS, for when the merge options are on
+	armorreduction = { 5, "24" },
+	faeriecor = { nil, "33" },
+	apreduction = { nil, "21" },
 }
 
 -- name of the picture (gallery.py reads this list), then what shows it
