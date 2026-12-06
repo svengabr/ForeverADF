@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Notes for AI agents working on Forever ADF.
+Notes for AI agents working on aDF - Raid Debuff Tracker (folder and saved variables: ForeverADF).
 
 ## What the addon does
 

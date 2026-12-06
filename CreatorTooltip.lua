@@ -1,4 +1,4 @@
--- The "Forever ADF Creator" line in the tooltips of the creator's characters.
+-- The "aDF Creator" line in the tooltips of the creator's characters.
 
 -- Add a character by the GUID that /dump UnitGUID("player") prints in game.
 local CHARACTERS = {
@@ -7,7 +7,7 @@ local CHARACTERS = {
 	["Player-6949-0021A0D8"] = true,
 	["Player-6949-05E29238"] = true,
 }
-local LINE = [[|TInterface\AddOns\ForeverADF\Icon:0|t Forever ADF Creator]]
+local LINE = [[|TInterface\AddOns\ForeverADF\Icon:0|t aDF Creator]]
 
 -- The game can build a tooltip again without clearing it first.
 local marked = false

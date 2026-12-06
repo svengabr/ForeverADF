@@ -1,4 +1,4 @@
--- Forever ADF: debuff frame for WoW: Forever.
+-- aDF: debuff frame for WoW: Forever.
 -- A from-scratch port of the Turtle WoW addon aDF (Atreyyo, Zebouski, Autignem).
 --
 -- Core: saved variables, the list of debuffs, which unit the frame describes, events and the slash command.
@@ -55,7 +55,7 @@ local function Plain(value)
 end
 
 function ns.Print(...)
-	print("|cffF5F54AForever ADF|r:", ...)
+	print("|cffF5F54AaDF|r:", ...)
 end
 
 -- Calls an API function; nil if it is missing or errors (restricted unit tokens raise errors on this client).

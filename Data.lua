@@ -1,4 +1,4 @@
--- The debuffs Forever ADF knows out of the box.
+-- The debuffs aDF knows out of the box.
 --
 -- key     stable id used in the saved variables
 -- name    English name, for readers of this file only

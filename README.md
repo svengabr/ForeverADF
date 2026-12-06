@@ -1,12 +1,12 @@
 # aDF - Raid Debuff Tracker
 
-<img src="https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/logo.png" alt="Forever ADF logo" width="128">
+<img src="https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/logo.png" alt="aDF logo" width="128">
 
 A port of [aDF](https://turtle-wow.fandom.com/wiki/ADF) for WoW Forever. aDF is the debuff frame raids on Turtle WoW use to see whether Sunder Armor, Faerie Fire and the curses are on the boss.
 
 It is a small grid of icons. An icon is lit while the debuff is on your target and dark while it is missing, and it shows the stacks and the time left. It keeps working in combat.
 
-![Forever ADF in the game](https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/gallery/01-ingame.jpg)
+![aDF in the game](https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/gallery/01-ingame.jpg)
 
 ## What it does
 

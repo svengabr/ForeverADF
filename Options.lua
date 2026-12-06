@@ -175,7 +175,7 @@ local function Build()
 
 	local title = window:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 	title:SetPoint("TOP", 0, -14)
-	title:SetText("Forever ADF – " .. L["Options"])
+	title:SetText("aDF – " .. L["Options"])
 
 	local close = CreateFrame("Button", nil, window, "UIPanelCloseButton")
 	close:SetPoint("TOPRIGHT", -2, -2)
