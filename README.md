@@ -2,11 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/logo.png" alt="Forever ADF logo" width="128">
 
-A raid debuff tracker for WoW Forever. It shows at a glance which debuffs are on the boss: Sunder Armor, Expose Armor, Faerie Fire, Curse of Recklessness, Curse of the Elements, Improved Scorch, Winter's Chill, Shadow Vulnerability, Nightfall and more. It is a port of [aDF](https://turtle-wow.fandom.com/wiki/ADF), the armor and debuff frame raids on Turtle WoW use.
+A port of [aDF](https://turtle-wow.fandom.com/wiki/ADF) for WoW Forever. aDF is the debuff frame raids on Turtle WoW use to see whether Sunder Armor, Faerie Fire and the curses are on the boss.
 
 It is a small grid of icons. An icon is lit while the debuff is on your target and dark while it is missing, and it shows the stacks and the time left. It keeps working in combat.
-
-Tanks see when Sunder Armor falls off, warlocks see which curse is missing, mages and warlocks see whether their vulnerability debuffs are up, and raid leaders see all of it on one frame.
 
 ![Forever ADF in the game](https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/gallery/01-ingame.jpg)
 
