@@ -10,9 +10,8 @@ local DEMO = {
 	sunder = { 5, "24" },
 	faerie = { nil, "33" },
 	cor = { nil, "1m" },
-	scorch = { 3, "18" },
-	isb = { 4, "9" },
-	shadowweaving = { 5, "12" },
+	coe = { nil, "4m" },
+	nightfall = { nil, "4" },
 }
 
 -- name of the picture (gallery.py reads this list), then what shows it

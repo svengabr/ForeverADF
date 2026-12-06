@@ -8,6 +8,9 @@
 -- icon    fallback icon (file name in Interface\Icons) when the client has no texture for the ids
 -- note    where the debuff comes from, when the aura name alone does not say it
 -- default shown on a fresh install
+--
+-- Only debuffs that help the whole raid belong here. On Forever, Improved Scorch, Winter's Chill, Improved Shadow
+-- Bolt, Shadow Weaving and Ignite only help the player who applied them, so they are left out.
 local _, ns = ...
 
 ns.Debuffs = {
@@ -25,18 +28,8 @@ ns.Debuffs = {
 		icon = "Spell_Shadow_ChillTouch", default = true },
 	{ key = "cos", name = "Curse of Shadow", ids = { 17862, 17937 },
 		icon = "Spell_Shadow_CurseOfAchimonde", default = true },
-	{ key = "scorch", name = "Fire Vulnerability", ids = { 22959 }, note = "Improved Scorch",
-		icon = "Spell_Fire_SoulBurn", default = true },
-	{ key = "winterschill", name = "Winter's Chill", ids = { 12579 },
-		icon = "Spell_Frost_ChillingBlast", default = true },
-	{ key = "isb", name = "Shadow Vulnerability", ids = { 17794, 17797, 17798, 17799, 17800 }, note = "Improved Shadow Bolt",
-		icon = "Spell_Shadow_ShadowBolt", default = true },
-	{ key = "shadowweaving", name = "Shadow Vulnerability", ids = { 15258 }, note = "Shadow Weaving",
-		icon = "Spell_Shadow_BlackPlague", default = true },
 	{ key = "nightfall", name = "Spell Vulnerability", ids = { 23605 }, note = "Nightfall",
 		icon = "Spell_Holy_ElunesGrace", default = true },
-	{ key = "ignite", name = "Ignite", ids = { 12654 },
-		icon = "Spell_Fire_Incinerate" },
 	{ key = "jow", name = "Judgement of Wisdom", ids = { 20186, 20354, 20355 },
 		icon = "Spell_Holy_RighteousnessAura" },
 	{ key = "jol", name = "Judgement of Light", ids = { 20185, 20344, 20345, 20346 },

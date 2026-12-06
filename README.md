@@ -25,8 +25,10 @@ Type `/adf` for the options. To move the frame, hold Shift and drag it. `/adf sh
 
 | Default | Debuffs |
 | --- | --- |
-| On | Sunder Armor, Expose Armor, Faerie Fire (caster and feral), Curse of Recklessness, Curse of the Elements, Armor Shatter (Annihilator), Fire Vulnerability (Improved Scorch), Winter's Chill, Shadow Vulnerability (Improved Shadow Bolt and Shadow Weaving), Spell Vulnerability (Nightfall) |
+| On | Sunder Armor, Expose Armor, Faerie Fire (caster and feral), Curse of Recklessness, Curse of the Elements, Armor Shatter (Annihilator), Spell Vulnerability (Nightfall) |
 | Off until you tick them | The three paladin judgements, Demoralizing Shout, Demoralizing Roar, Thunder Clap, Hunter's Mark, Curse of Weakness, Curse of Tongues |
+
+The list only has debuffs that help the whole raid. On Forever, Improved Scorch, Winter's Chill, Improved Shadow Bolt and Shadow Weaving only help the player who applied them, so they are not in it. You can still add them by spell ID.
 
 ## What aDF had and this does not
 
@@ -34,7 +36,7 @@ I tried these and took them out again, because the Forever client doesn't allow 
 
 - The armor number and the resistances. Ask Forever for an enemy's armor and it answers 0, for every mob.
 - Announcing debuffs in chat. In combat, addons can't read a unit's debuffs. The game draws the icons itself, so the addon never finds out which ones are lit.
-- Curse of Shadow and Ignite. Their vanilla spell IDs don't exist in Forever. If you find them under other IDs, add them as your own debuffs.
+- Curse of Shadow. Its vanilla spell IDs don't exist in Forever. If you find it under other IDs, add it as your own debuff.
 
 ## Credits
 
