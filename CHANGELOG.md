@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.2
+
+- The options window, the chat messages and the creator tooltip use the new name "aDF" instead of "Forever ADF".
+
 ## 2.4.1
 
 - New languages: Italian, Korean, Simplified Chinese and Traditional Chinese.
