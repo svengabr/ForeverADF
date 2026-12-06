@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0
+
+- The list only has debuffs that help the whole raid. On Forever, Improved Scorch, Winter's Chill, Improved Shadow
+  Bolt, Shadow Weaving and Ignite only help the player who applied them, so they were removed. You can still add
+  them by spell ID.
+- `/adf shots` also lights the shared icons of the merge options.
+
 ## 2.4.2
 
 - The options window, the chat messages and the creator tooltip use the new name "aDF" instead of "Forever ADF".
