@@ -1,4 +1,4 @@
-# ADF - Raid Debuff Tracker
+# aDF - Raid Debuff Tracker
 
 <img src="https://raw.githubusercontent.com/svengabr/ForeverADF/main/media/logo.png" alt="Forever ADF logo" width="128">
 

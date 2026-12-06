@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: ADF - Raid Debuff Tracker
+## Title: aDF - Raid Debuff Tracker
 ## Notes: Raid debuff tracker for WoW: Forever. Shows at a glance which debuffs are on the boss (Sunder Armor, Expose Armor, Faerie Fire, Curse of Recklessness, Curse of the Elements, Scorch, Shadow Vulnerability ...), in and out of combat. A port of the Turtle WoW addon aDF.
 ## Notes-deDE: Raid-Debuff-Tracker für WoW: Forever. Zeigt auf einen Blick, welche Raid-Debuffs auf deinem Ziel sind (Rüstung zerreißen, Feenfeuer, Flüche ...), im Kampf und außerhalb. Eine Portierung des Turtle-WoW-Addons aDF.
 ## Notes-frFR: Cadre d'affaiblissements pour WoW: Forever. Montre d'un coup d'œil quels affaiblissements de raid sont sur votre cible, en combat et hors combat. Un portage de l'addon aDF de Turtle WoW.

@@ -4,7 +4,7 @@
 
 - New option "One icon for Faerie Fire/Recklessness": Faerie Fire and Curse of Recklessness share one icon, which
   lights up when either is on the target and shows the one that is up.
-- The addon is now called "ADF - Raid Debuff Tracker" in the addon list.
+- The addon is now called "aDF - Raid Debuff Tracker" in the addon list.
 
 ## 2.3.0
 
