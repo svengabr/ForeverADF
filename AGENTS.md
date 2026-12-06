@@ -10,7 +10,7 @@ WoW: Forever. Written from scratch; the originals carry no license, so do not pa
 On Forever only the debuff half of aDF is possible (see "Client facts"), so this is a debuff frame.
 
 - `Data.lua` – the built-in debuffs (key, spell ids of all ranks, fallback icon).
-- `Locale.lua` – English keys, one table of overrides per language (deDE, frFR, esES/esMX, ptBR, ruRU). The
+- `Locale.lua` – English keys, one table of overrides per language (deDE, frFR, esES/esMX, ptBR, ruRU, itIT, koKR, zhCN, zhTW). The
   translations other than German were written by the AI and not checked by a native speaker.
 - `Core.lua` – namespace (`ForeverADF` global = `ns`), saved variables, the debuff list (`ns.BuildIndex`), which
   unit is shown (`ns.Update`), slash command.

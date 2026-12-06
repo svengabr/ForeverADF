@@ -2,11 +2,15 @@
 ## Title: aDF - Raid Debuff Tracker
 ## Notes: Raid debuff tracker for WoW: Forever. Shows at a glance which debuffs are on the boss (Sunder Armor, Expose Armor, Faerie Fire, Curse of Recklessness, Curse of the Elements, Scorch, Shadow Vulnerability ...), in and out of combat. A port of the Turtle WoW addon aDF.
 ## Notes-deDE: Raid-Debuff-Tracker für WoW: Forever. Zeigt auf einen Blick, welche Raid-Debuffs auf deinem Ziel sind (Rüstung zerreißen, Feenfeuer, Flüche ...), im Kampf und außerhalb. Eine Portierung des Turtle-WoW-Addons aDF.
-## Notes-frFR: Cadre d'affaiblissements pour WoW: Forever. Montre d'un coup d'œil quels affaiblissements de raid sont sur votre cible, en combat et hors combat. Un portage de l'addon aDF de Turtle WoW.
-## Notes-esES: Marco de perjuicios para WoW: Forever. Muestra de un vistazo qué perjuicios de banda tiene tu objetivo, dentro y fuera de combate. Una adaptación del addon aDF de Turtle WoW.
-## Notes-esMX: Marco de perjuicios para WoW: Forever. Muestra de un vistazo qué perjuicios de banda tiene tu objetivo, dentro y fuera de combate. Una adaptación del addon aDF de Turtle WoW.
-## Notes-ptBR: Quadro de penalidades para WoW: Forever. Mostra de relance quais penalidades de raide estão no seu alvo, dentro e fora de combate. Uma adaptação do addon aDF do Turtle WoW.
-## Notes-ruRU: Панель дебаффов для WoW: Forever. Сразу видно, какие рейдовые дебаффы висят на цели, в бою и вне боя. Порт аддона aDF с Turtle WoW.
+## Notes-frFR: Suivi des affaiblissements de raid pour WoW: Forever. Montre d'un coup d'œil quels affaiblissements sont sur le boss (Fracasser armure, Lucioles, malédictions ...), en combat et hors combat. Un portage de l'addon aDF de Turtle WoW.
+## Notes-esES: Rastreador de perjuicios de banda para WoW: Forever. Muestra de un vistazo qué perjuicios tiene el jefe (Hender armadura, Fuego feérico, maldiciones ...), dentro y fuera de combate. Una adaptación del addon aDF de Turtle WoW.
+## Notes-esMX: Rastreador de perjuicios de banda para WoW: Forever. Muestra de un vistazo qué perjuicios tiene el jefe (Hender armadura, Fuego feérico, maldiciones ...), dentro y fuera de combate. Una adaptación del addon aDF de Turtle WoW.
+## Notes-ptBR: Rastreador de penalidades de raide para WoW: Forever. Mostra de relance quais penalidades estão no chefe (Fender Armadura, Fogo Feérico, maldições ...), dentro e fora de combate. Uma adaptação do addon aDF do Turtle WoW.
+## Notes-ruRU: Трекер рейдовых дебаффов для WoW: Forever. Сразу видно, какие дебаффы висят на боссе (Раскол брони, Волшебный огонь, проклятия ...), в бою и вне боя. Порт аддона aDF с Turtle WoW.
+## Notes-itIT: Monitor delle penalità di incursione per WoW: Forever. Mostra a colpo d'occhio quali penalità sono sul boss (Spaccarmatura, Fuoco Fatato, maledizioni ...), in combattimento e fuori. Un porting dell'addon aDF di Turtle WoW.
+## Notes-koKR: WoW: Forever용 공격대 약화 효과 추적기. 우두머리에 어떤 약화 효과가 걸려 있는지(방어구 가르기, 요정의 불꽃, 저주 ...) 전투 중에도 한눈에 보여 줍니다. Turtle WoW 애드온 aDF의 이식판입니다.
+## Notes-zhCN: WoW: Forever 的团队减益监视。一眼看清首领身上有哪些减益效果（破甲攻击、精灵之火、诅咒……），战斗内外均可。移植自 Turtle WoW 插件 aDF。
+## Notes-zhTW: WoW: Forever 的團隊減益監控。一眼看清首領身上有哪些減益效果（破甲攻擊、精靈之火、詛咒……），戰鬥內外皆可。移植自 Turtle WoW 插件 aDF。
 ## Author: Sven
 #@debug@
 ## Version: dev
