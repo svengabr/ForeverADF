@@ -187,6 +187,7 @@ local function Build()
 	local displayChecks = {
 		{ "enabled", L["Show the frame"] },
 		{ "showTimers", L["Show remaining time"] },
+		{ "showSpiral", L["Show cooldown spiral"], L["A clock sweep on each lit icon that shows how much of the debuff is left."] },
 		{ "hideOOC", L["Hide out of combat"] },
 		{ "hideSolo", L["Hide when not in a group"] },
 		{ "hideNoTarget", L["Hide without a target"] },

@@ -130,12 +130,29 @@ function ns.CreateHUD()
 		frame.Icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 		Safe(frame, "SetIcon", frame.Icon)
 
-		frame.Count = frame:CreateFontString(nil, "OVERLAY")
+		-- the spiral, drawn and timed by the client like the text; a child frame, so it lies above the icon
+		frame.Spiral = CreateFrame("Cooldown", nil, frame, "CooldownFrameTemplate")
+		frame.Spiral:SetPoint("TOPLEFT", 1, -1)
+		frame.Spiral:SetPoint("BOTTOMRIGHT", -1, 1)
+		frame.Spiral:SetFrameLevel(frame:GetFrameLevel() + 1)
+		Safe(frame.Spiral, "SetReverse", true)
+		Safe(frame.Spiral, "SetDrawEdge", false)
+		Safe(frame.Spiral, "SetDrawBling", false)
+		Safe(frame.Spiral, "SetHideCountdownNumbers", true) -- the addon writes its own time
+		frame.Spiral:SetAlpha(ns.db.showSpiral and 1 or 0)
+		Safe(frame, "SetDurationCooldown", frame.Spiral)
+
+		-- stacks and time sit on a frame above the spiral
+		frame.Text = CreateFrame("Frame", nil, frame)
+		frame.Text:SetAllPoints()
+		frame.Text:SetFrameLevel(frame:GetFrameLevel() + 2)
+
+		frame.Count = frame.Text:CreateFontString(nil, "OVERLAY")
 		frame.Count:SetFont(FontFile(), 12, "OUTLINE")
 		frame.Count:SetPoint("BOTTOMRIGHT", -1, 1)
 		Safe(frame, "SetApplicationCount", frame.Count, {})
 
-		frame.Timer = frame:CreateFontString(nil, "OVERLAY")
+		frame.Timer = frame.Text:CreateFontString(nil, "OVERLAY")
 		frame.Timer:SetFont(FontFile(), 10, "OUTLINE")
 		frame.Timer:SetPoint("TOP", 0, -1)
 		frame.Timer:SetTextColor(1, 0.9, 0.4)
@@ -231,6 +248,8 @@ function ns.CreateHUD()
 					slot.Count:SetFont(font, math.max(9, math.floor(size * 0.45)), "OUTLINE")
 					slot.Timer:SetFont(font, math.max(8, math.floor(size * 0.36)), "OUTLINE")
 					slot.Timer:SetShown(db.showTimers)
+					-- the client shows and hides the spiral itself, so the option only makes it see-through
+					slot.Spiral:SetAlpha(db.showSpiral and 1 or 0)
 				end)
 			end
 		end

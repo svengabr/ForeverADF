@@ -5,18 +5,20 @@
 -- The game names a screenshot after the second it was taken in, so the pictures are two seconds apart.
 local _, ns = ...
 
--- [key] = { stacks, time left }: what the frame pretends to see. Entries not listed stay dark.
+-- [key] = { stacks, time left, seconds left, full duration }: what the frame pretends to see. Entries not listed
+-- stay dark. About half of each is gone, so the spirals of the "Show cooldown spiral" option are plain to see; the
+-- full durations are made up for that, not the real ones.
 local DEMO = {
-	sunder = { 5, "24" },
-	faerie = { nil, "33" },
-	cor = { nil, "1m" },
-	coe = { nil, "4m" },
-	nightfall = { nil, "4" },
-	jotc = { nil, "8" },
+	sunder = { 5, "24", 24, 45 },
+	faerie = { nil, "33", 33, 60 },
+	cor = { nil, "1m", 75, 150 },
+	coe = { nil, "4m", 250, 480 },
+	nightfall = { nil, "4", 4, 8 },
+	jotc = { nil, "8", 8, 16 },
 	-- the shared icons of ns.GROUPS, for when the merge options are on
-	armorreduction = { 5, "24" },
-	faeriecor = { nil, "33" },
-	apreduction = { nil, "21" },
+	armorreduction = { 5, "24", 24, 45 },
+	faeriecor = { nil, "33", 33, 60 },
+	apreduction = { nil, "21", 21, 40 },
 }
 
 -- name of the picture (gallery.py reads this list), then what shows it
@@ -46,6 +48,19 @@ local function Demo(on)
 			button.timer = button:CreateFontString(nil, "OVERLAY")
 			button.timer:SetPoint("TOP", 0, -1)
 			button.timer:SetTextColor(1, 0.9, 0.4)
+			button.spiral = CreateFrame("Cooldown", nil, button, "CooldownFrameTemplate")
+			button.spiral:SetPoint("TOPLEFT", 1, -1)
+			button.spiral:SetPoint("BOTTOMRIGHT", -1, 1)
+			button.spiral:SetReverse(true)
+			button.spiral:SetDrawEdge(false)
+			button.spiral:SetDrawBling(false)
+			button.spiral:SetHideCountdownNumbers(true)
+			-- the text above the spiral, as on the client's slots
+			local text = CreateFrame("Frame", nil, button)
+			text:SetAllPoints()
+			text:SetFrameLevel(button.spiral:GetFrameLevel() + 1)
+			button.count:SetParent(text)
+			button.timer:SetParent(text)
 		end
 		button.count:SetFont(font, math.max(9, math.floor(size * 0.45)), "OUTLINE")
 		button.timer:SetFont(font, math.max(8, math.floor(size * 0.36)), "OUTLINE")
@@ -55,11 +70,17 @@ local function Demo(on)
 			button.icon:SetAlpha(1)
 			button.count:SetText(demo[1] or "")
 			button.timer:SetText(ns.db.showTimers and demo[2] or "")
+			if ns.db.showSpiral then
+				button.spiral:SetCooldown(GetTime() - (demo[4] - demo[3]), demo[4])
+			else
+				button.spiral:Clear()
+			end
 		else
 			button.icon:SetDesaturated(true)
 			button.icon:SetAlpha(0.3)
 			button.count:SetText("")
 			button.timer:SetText("")
+			button.spiral:Clear()
 		end
 	end
 	if on then hud:Show() end

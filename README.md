@@ -15,6 +15,7 @@ It is a small grid of icons. An icon is lit while the debuff is on your target a
 - Debuffs that do the same job can share one icon, which lights up when any of them is on the target: Sunder Armor
   and Expose Armor, Faerie Fire and Curse of Recklessness, and Demoralizing Shout, Demoralizing Roar and Curse of
   Weakness. Each pair or trio has its own option.
+- Lit icons show stacks and the time left, as a number, a cooldown spiral or both.
 - The frame can hide itself out of combat, outside of a group or without a target.
 
 Type `/adf` for the options. To move the frame, hold Shift and drag it. `/adf show`, `/adf hide`, `/adf lock` and `/adf reset` do what they say.

@@ -19,6 +19,7 @@ local DEFAULTS = {
 	iconSize = 30,
 	perRow = 7,
 	showTimers = true,
+	showSpiral = false,
 	hideOOC = false,
 	hideSolo = false,
 	hideNoTarget = false,
