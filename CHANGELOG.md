@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.0
+
+- New option "Show cooldown spiral": a clock sweep on each lit icon shows how much of the debuff is left. It is
+  off by default. The game draws it, so it works in combat like the time text.
+
 ## 2.5.0
 
 - The list only has debuffs that help the whole raid. On Forever, Improved Scorch, Winter's Chill, Improved Shadow
