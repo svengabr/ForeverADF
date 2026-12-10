@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.1
+
+- Fixed: the shared icons of the "One icon for ..." options stayed dark in instances and in combat when two of
+  their debuffs were on the target at once, for example Faerie Fire and Curse of Recklessness in a raid.
+
 ## 2.6.0
 
 - New option "Show cooldown spiral": a clock sweep on each lit icon shows how much of the debuff is left. It is
