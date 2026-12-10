@@ -171,9 +171,15 @@ function ns.CreateHUD()
 		if slot ~= nil then return slot or nil end
 		local ids = {}
 		for _, id in ipairs(entry.ids) do ids[id] = true end
+		-- With two matching auras on the unit (the shared icons: Faerie Fire and Recklessness both up) the slot sorts
+		-- them. The default sort compares the caster and other fields that are secret in combat and in instances, and
+		-- since the slot was made by the addon, that comparison fails and the slot stays dark. The aura instance id is
+		-- not secret, so sort by it alone.
+		local sortMethod = AuraContainerSortMethod and AuraContainerSortMethod.AuraInstanceIDOnly
 		local ok, frame = pcall(hud.container.AddAuraSlot, hud.container, entry.key, "HARMFUL", {
 			initializeFrame = function(frame) pcall(InitSlot, frame) end,
 			candidateFilters = { includeSpellIDs = ids },
+			sortMethod = sortMethod,
 		})
 		hud.slots[entry.key] = ok and frame or false
 		return ok and frame or nil

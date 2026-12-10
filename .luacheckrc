@@ -17,6 +17,7 @@ read_globals = {
 	"GameTooltip",
 	"GameTooltip_Hide",
 	"GetLocale",
+	"AuraContainerSortMethod",
 	"GetTime",
 	"InCombatLockdown",
 	"IsInGroup",
