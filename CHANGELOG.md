@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0
+
+- Scorpid Sting and Insect Swarm are in the list. Both lower the target's chance to hit by 2%. They are off until
+  you tick them; if you had added one of them by spell ID, it stays on.
+- New option "One icon for Scorpid Sting/Insect Swarm": both share one icon, which lights up when either is on the
+  target and shows the one that is up.
+
 ## 2.6.1
 
 - Fixed: the shared icons of the "One icon for ..." options stayed dark in instances and in combat when two of
