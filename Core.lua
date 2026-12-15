@@ -28,6 +28,7 @@ local DEFAULTS = {
 	mergeAP = false, -- one icon for the attack power debuffs (ns.GROUPS)
 	mergeArmor = false, -- one icon for Sunder Armor and Expose Armor (ns.GROUPS)
 	mergeFaerie = false, -- one icon for Faerie Fire and Curse of Recklessness (ns.GROUPS)
+	mergeHit = false, -- one icon for Scorpid Sting and Insect Swarm (ns.GROUPS)
 	debuffs = {}, -- [key] = true/false, overrides the default of the entry
 	custom = {}, -- list of { id = number }: the player's own debuffs
 }
@@ -41,6 +42,7 @@ ns.GROUPS = {
 	{ option = "mergeFaerie", key = "faeriecor", label = "Faerie Fire / Recklessness", members = { "faerie", "cor" } },
 	{ option = "mergeAP", key = "apreduction", label = "Attack power reduction",
 		members = { "demoshout", "demoroar", "cow" } },
+	{ option = "mergeHit", key = "hitreduction", label = "Scorpid Sting / Insect Swarm", members = { "scorpid", "swarm" } },
 }
 
 -------------------------------------------------------------------------------
@@ -132,6 +134,18 @@ function ns.BuildIndex()
 			entry.icon = SpellTexture(first) or ("Interface\\Icons\\" .. def.icon)
 			entries[#entries + 1] = entry
 			byKey[entry.key] = entry
+		end
+	end
+
+	-- A debuff the player had added by spell id joins the list with an update: the built-in entry takes over and
+	-- stays on, or its icon would be gone.
+	for index = #ns.db.custom, 1, -1 do
+		local id = ns.db.custom[index].id
+		local owner = idOwner[id]
+		if owner then
+			if ns.db.debuffs["id:" .. id] ~= false and ns.db.debuffs[owner] == nil then ns.db.debuffs[owner] = true end
+			ns.db.debuffs["id:" .. id] = nil
+			table.remove(ns.db.custom, index)
 		end
 	end
 

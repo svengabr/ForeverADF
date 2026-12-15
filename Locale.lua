@@ -60,6 +60,8 @@ T.deDE = {
 	["One icon for Faerie Fire/Recklessness"] = "Ein Symbol für Feenfeuer/Tollkühnheit",
 	["Attack power reduction"] = "Angriffskraft-Senkung",
 	["One icon for attack power debuffs"] = "Ein Symbol für Angriffskraft-Debuffs",
+	["Scorpid Sting / Insect Swarm"] = "Skorpidstich / Insektenschwarm",
+	["One icon for Scorpid Sting/Insect Swarm"] = "Ein Symbol für Skorpidstich/Insektenschwarm",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s teilen sich ein Symbol. Es leuchtet, sobald einer davon auf dem Ziel ist.",
 }
 
@@ -112,6 +114,8 @@ T.frFR = {
 	["One icon for Faerie Fire/Recklessness"] = "Une icône : Lucioles/Témérité",
 	["Attack power reduction"] = "Réduction de puissance d'attaque",
 	["One icon for attack power debuffs"] = "Une icône : puissance d'attaque",
+	["Scorpid Sting / Insect Swarm"] = "Piqûre de scorpide / Essaim d'insectes",
+	["One icon for Scorpid Sting/Insect Swarm"] = "Une icône : Scorpide/Essaim d'insectes",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s partagent une icône. Elle s'allume dès que l'un d'eux est sur la cible.",
 }
 
@@ -164,6 +168,8 @@ T.esES = {
 	["One icon for Faerie Fire/Recklessness"] = "Un icono: Fuego feérico/Temeridad",
 	["Attack power reduction"] = "Reducción de poder de ataque",
 	["One icon for attack power debuffs"] = "Un icono: poder de ataque",
+	["Scorpid Sting / Insect Swarm"] = "Aguijón de escorpido / Enjambre de insectos",
+	["One icon for Scorpid Sting/Insect Swarm"] = "Un icono: Aguijón/Enjambre",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s comparten un icono. Se enciende en cuanto uno de ellos está en el objetivo.",
 }
 T.esMX = T.esES
@@ -217,6 +223,8 @@ T.ptBR = {
 	["One icon for Faerie Fire/Recklessness"] = "Um ícone: Fogo Feérico/Imprudência",
 	["Attack power reduction"] = "Redução de poder de ataque",
 	["One icon for attack power debuffs"] = "Um ícone: poder de ataque",
+	["Scorpid Sting / Insect Swarm"] = "Picada de Escorpídeo / Nuvem de Insetos",
+	["One icon for Scorpid Sting/Insect Swarm"] = "Um ícone: Escorpídeo/Nuvem de Insetos",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s compartilham um ícone. Ele acende assim que um deles está no alvo.",
 }
 
@@ -269,6 +277,8 @@ T.ruRU = {
 	["One icon for Faerie Fire/Recklessness"] = "Один значок: огонь/безрассудство",
 	["Attack power reduction"] = "Снижение силы атаки",
 	["One icon for attack power debuffs"] = "Один значок: сила атаки",
+	["Scorpid Sting / Insect Swarm"] = "Жало скорпида / Рой насекомых",
+	["One icon for Scorpid Sting/Insect Swarm"] = "Один значок: жало/рой насекомых",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s делят один значок. Он загорается, когда любой из них есть на цели.",
 }
 
@@ -321,6 +331,8 @@ T.itIT = {
 	["One icon for Faerie Fire/Recklessness"] = "Un'icona: Fuoco Fatato/Avventatezza",
 	["Attack power reduction"] = "Riduzione potere d'attacco",
 	["One icon for attack power debuffs"] = "Un'icona: potere d'attacco",
+	["Scorpid Sting / Insect Swarm"] = "Scorpid Sting / Insect Swarm",
+	["One icon for Scorpid Sting/Insect Swarm"] = "Un'icona: Scorpid Sting/Insect Swarm",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s condividono un'icona. Si accende appena uno di essi è sul bersaglio.",
 }
 
@@ -373,6 +385,8 @@ T.koKR = {
 	["One icon for Faerie Fire/Recklessness"] = "요정의 불꽃/무모함 아이콘 하나로",
 	["Attack power reduction"] = "전투력 감소",
 	["One icon for attack power debuffs"] = "전투력 감소 아이콘 하나로",
+	["Scorpid Sting / Insect Swarm"] = "전갈 쐐기 / 곤충 떼",
+	["One icon for Scorpid Sting/Insect Swarm"] = "전갈 쐐기/곤충 떼 아이콘 하나로",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s 이(가) 아이콘 하나를 함께 씁니다. 그중 하나라도 대상에 있으면 켜집니다.",
 }
 
@@ -425,6 +439,8 @@ T.zhCN = {
 	["One icon for Faerie Fire/Recklessness"] = "精灵之火/鲁莽诅咒合并为一个图标",
 	["Attack power reduction"] = "攻击强度降低",
 	["One icon for attack power debuffs"] = "攻击强度减益合并为一个图标",
+	["Scorpid Sting / Insect Swarm"] = "毒蝎钉刺 / 虫群",
+	["One icon for Scorpid Sting/Insect Swarm"] = "毒蝎钉刺/虫群合并为一个图标",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s 共用一个图标。目标身上有其中任意一个时亮起。",
 }
 
@@ -477,6 +493,8 @@ T.zhTW = {
 	["One icon for Faerie Fire/Recklessness"] = "精靈之火/魯莽詛咒合併為一個圖示",
 	["Attack power reduction"] = "攻擊強度降低",
 	["One icon for attack power debuffs"] = "攻擊強度減益合併為一個圖示",
+	["Scorpid Sting / Insect Swarm"] = "毒蠍釘刺 / 蟲群",
+	["One icon for Scorpid Sting/Insect Swarm"] = "毒蠍釘刺/蟲群合併為一個圖示",
 	["%s share one icon. It lights up when any of them is on the target."] = "%s 共用一個圖示。目標身上有其中任何一個時亮起。",
 }
 

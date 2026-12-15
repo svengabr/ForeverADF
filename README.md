@@ -13,8 +13,8 @@ It is a small grid of icons. An icon is lit while the debuff is on your target a
 - If your target is friendly, the frame shows what that player is attacking. A healer who has the tank targeted sees the boss's debuffs.
 - You pick which debuffs are tracked, how big the icons are and how many sit in a row. Anything that isn't in the list you add by spell ID.
 - Debuffs that do the same job can share one icon, which lights up when any of them is on the target: Sunder Armor
-  and Expose Armor, Faerie Fire and Curse of Recklessness, and Demoralizing Shout, Demoralizing Roar and Curse of
-  Weakness. Each pair or trio has its own option.
+  and Expose Armor, Faerie Fire and Curse of Recklessness, Scorpid Sting and Insect Swarm, and Demoralizing Shout,
+  Demoralizing Roar and Curse of Weakness. Each pair or trio has its own option.
 - Lit icons show stacks and the time left, as a number, a cooldown spiral or both.
 - The frame can hide itself out of combat, outside of a group or without a target.
 
@@ -27,7 +27,7 @@ Type `/adf` for the options. To move the frame, hold Shift and drag it. `/adf sh
 | Default | Debuffs |
 | --- | --- |
 | On | Sunder Armor, Expose Armor, Faerie Fire (caster and feral), Curse of Recklessness, Curse of the Elements, Armor Shatter (Annihilator), Spell Vulnerability (Nightfall) |
-| Off until you tick them | The three paladin judgements, Demoralizing Shout, Demoralizing Roar, Thunder Clap, Hunter's Mark, Curse of Weakness, Curse of Tongues |
+| Off until you tick them | The three paladin judgements, Demoralizing Shout, Demoralizing Roar, Thunder Clap, Scorpid Sting, Insect Swarm, Hunter's Mark, Curse of Weakness, Curse of Tongues |
 
 The list only has debuffs that help the whole raid. On Forever, Improved Scorch, Winter's Chill, Improved Shadow Bolt and Shadow Weaving only help the player who applied them, so they are not in it. You can still add them by spell ID.
 

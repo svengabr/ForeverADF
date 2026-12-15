@@ -158,7 +158,7 @@ end
 local function Build()
 	window = CreateFrame("Frame", "ForeverADFOptions", UIParent, "BackdropTemplate")
 	window:Hide()
-	window:SetSize(900, 500)
+	window:SetSize(900, 524)
 	window:SetPoint("CENTER")
 	window:SetFrameStrata("DIALOG")
 	window:SetToplevel(true)
@@ -203,6 +203,7 @@ local function Build()
 		mergeArmor = L["One icon for Sunder/Expose Armor"],
 		mergeFaerie = L["One icon for Faerie Fire/Recklessness"],
 		mergeAP = L["One icon for attack power debuffs"],
+		mergeHit = L["One icon for Scorpid Sting/Insect Swarm"],
 	}
 	for _, group in ipairs(ns.GROUPS) do
 		displayChecks[#displayChecks + 1] = { group.option, groupChecks[group.option],

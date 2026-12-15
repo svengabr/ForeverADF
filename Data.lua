@@ -42,6 +42,12 @@ ns.Debuffs = {
 		icon = "Ability_Druid_DemoralizingRoar" },
 	{ key = "thunderclap", name = "Thunder Clap", ids = { 6343, 8198, 8204, 8205, 11580, 11581 },
 		icon = "Spell_Nature_ThunderClap" },
+	-- on Forever both lower the target's chance to hit by 2% (vanilla's Scorpid Sting lowered Strength and Agility
+	-- and had four ranks; here it has one)
+	{ key = "scorpid", name = "Scorpid Sting", ids = { 3043 },
+		icon = "Ability_Hunter_CriticalShot" },
+	{ key = "swarm", name = "Insect Swarm", ids = { 5570, 24974, 24975, 24976, 24977 },
+		icon = "Spell_Nature_InsectSwarm" },
 	{ key = "huntersmark", name = "Hunter's Mark", ids = { 1130, 14323, 14324, 14325 },
 		icon = "Ability_Hunter_SniperShot" },
 	{ key = "cow", name = "Curse of Weakness", ids = { 702, 1108, 6205, 7646, 11707, 11708 },

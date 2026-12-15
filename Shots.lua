@@ -19,6 +19,7 @@ local DEMO = {
 	armorreduction = { 5, "24", 24, 45 },
 	faeriecor = { nil, "33", 33, 60 },
 	apreduction = { nil, "21", 21, 40 },
+	hitreduction = { nil, "9", 9, 20 },
 }
 
 -- name of the picture (gallery.py reads this list), then what shows it
