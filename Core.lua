@@ -20,6 +20,7 @@ local DEFAULTS = {
 	perRow = 7,
 	showTimers = true,
 	showSpiral = false,
+	font = "", -- name of the font for stacks and time (ns.FontNames), "" for the client's own
 	hideOOC = false,
 	hideSolo = false,
 	hideNoTarget = false,
@@ -304,6 +305,35 @@ end
 function ns.ResetPosition()
 	ns.db.x, ns.db.y = DEFAULTS.x, DEFAULTS.y
 	if ns.HUD then ns.HUD:ApplyPosition() end
+end
+
+-------------------------------------------------------------------------------
+-- Telling the group (Alt + click on an icon)
+-------------------------------------------------------------------------------
+
+local ANNOUNCE_AGAIN = 5 -- seconds before the same debuff is announced again
+local announcedAt = {} -- [key] = when
+
+local function GroupChannel()
+	if not IsInGroup() then return nil end
+	if LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return "INSTANCE_CHAT" end
+	return IsInRaid() and "RAID" or "PARTY"
+end
+
+-- Writes to the group that a debuff is missing. Only from the player's own click: in combat the client tells no
+-- addon which debuffs are up, so the player looks and decides.
+function ns.AnnounceMissing(entry)
+	local channel = GroupChannel()
+	if not channel then return ns.Print(L["You are not in a group."]) end
+	local now = GetTime()
+	if announcedAt[entry.key] and now - announcedAt[entry.key] < ANNOUNCE_AGAIN then return end
+	local locked = C_ChatInfo and Try(C_ChatInfo.InChatMessagingLockdown)
+	local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
+	if issecretvalue(locked) or locked or not send
+		or not pcall(send, L["%s is missing on the target!"]:format(entry.label), channel) then
+		return ns.Print(L["The game does not allow chat messages from addons right now."])
+	end
+	announcedAt[entry.key] = now
 end
 
 -------------------------------------------------------------------------------

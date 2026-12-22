@@ -9,6 +9,7 @@ local COLUMN_WIDTH = 315
 
 local window
 local checks, sliders, debuffRows = {}, {}, {}
+local fontDropdown, fontSample
 
 local BACKDROP = {
 	bgFile = "Interface\\Buttons\\WHITE8x8",
@@ -155,6 +156,11 @@ end
 -- Window
 -------------------------------------------------------------------------------
 
+local function RefreshFontSample()
+	fontSample:SetFont(ns.FontFile(), 18, "OUTLINE")
+	fontSample:SetText("1 2 3 4 5 6 7 8 9 0")
+end
+
 local function Build()
 	window = CreateFrame("Frame", "ForeverADFOptions", UIParent, "BackdropTemplate")
 	window:Hide()
@@ -247,6 +253,29 @@ local function Build()
 	-- Right column
 	Heading(window, L["Tracked debuffs"], 270, -44)
 
+	-- Below the checklist
+	local fontLabel = window:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+	fontLabel:SetPoint("TOPLEFT", 274, -420)
+	fontLabel:SetText(L["Font of stacks and time"])
+	fontDropdown = CreateFrame("DropdownButton", nil, window, "WowStyle1DropdownTemplate")
+	fontDropdown:SetPoint("TOPLEFT", fontLabel, "BOTTOMLEFT", -2, -6)
+	fontDropdown:SetWidth(220)
+	if fontDropdown.SetDefaultText then fontDropdown:SetDefaultText(L["Default"]) end
+	fontSample = window:CreateFontString(nil, "ARTWORK")
+	fontSample:SetPoint("LEFT", fontDropdown, "RIGHT", 14, 0)
+	fontSample:SetTextColor(1, 0.9, 0.4)
+	local function IsChosen(name) return ns.db.font == name end
+	local function Choose(name)
+		ns.db.font = name
+		ns.Refresh()
+		RefreshFontSample()
+	end
+	fontDropdown:SetupMenu(function(_, root)
+		if root.SetScrollMode then root:SetScrollMode(320) end -- other addons can bring a hundred fonts
+		root:CreateRadio(L["Default"], IsChosen, Choose, "")
+		for _, name in ipairs(ns.FontNames()) do root:CreateRadio(name, IsChosen, Choose, name) end
+	end)
+
 	-- Bottom
 	local done = Button(window, L["Close"], 110, function() window:Hide() end)
 	done:SetPoint("BOTTOMRIGHT", -16, 14)
@@ -268,6 +297,8 @@ function ns.RefreshOptions()
 		slider.label:SetText(("%s: |cffffffff%d|r"):format(slider.text, db[key]))
 		slider:SetValue(db[key])
 	end
+	fontDropdown:GenerateMenu()
+	RefreshFontSample()
 
 	for index, entry in ipairs(ns.entries) do
 		if index > ns.MAX_ENTRIES then break end

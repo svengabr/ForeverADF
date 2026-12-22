@@ -27,11 +27,6 @@ local SHOTS -- filled below, the steps need the functions
 
 local demoOn = false
 
-local function FontFile()
-	local file = GameFontNormal and GameFontNormal:GetFont()
-	return file or "Fonts\\FRIZQT__.TTF"
-end
-
 -- Lights the addon's own icons with the made-up debuffs, or puts them back to "missing".
 local function Demo(on)
 	local hud = ns.HUD
@@ -41,7 +36,7 @@ local function Demo(on)
 	if hud.container then
 		pcall(hud.container.SetEnabled, hud.container, not on and hud.boundUnit ~= nil)
 	end
-	local size, font = ns.db.iconSize, FontFile()
+	local size, font = ns.db.iconSize, ns.FontFile()
 	for _, button in ipairs(hud.icons) do
 		if not rawget(button, "count") then
 			button.count = button:CreateFontString(nil, "OVERLAY")

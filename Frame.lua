@@ -8,10 +8,51 @@
 local _, ns = ...
 local L = ns.L
 
-local function FontFile()
-	local file = GameFontNormal and GameFontNormal:GetFont()
-	return file or "Fonts\\FRIZQT__.TTF"
+-- The game's own fonts, under the names LibSharedMedia gives them.
+local GAME_FONTS = {
+	["Arial Narrow"] = "Fonts\\ARIALN.TTF",
+	["Friz Quadrata TT"] = "Fonts\\FRIZQT__.TTF",
+	["Morpheus"] = "Fonts\\MORPHEUS.TTF",
+	["Skurri"] = "Fonts\\SKURRI.TTF",
+}
+
+-- LibSharedMedia, when another addon brought it along; this addon does not ship it.
+local function SharedMedia()
+	return LibStub and LibStub("LibSharedMedia-3.0", true) or nil
 end
+
+-- The names of the fonts to choose from, sorted: the game's, and those of other addons.
+function ns.FontNames()
+	local names, seen = {}, {}
+	local function Add(name)
+		if not seen[name] then
+			seen[name] = true
+			names[#names + 1] = name
+		end
+	end
+	for name in pairs(GAME_FONTS) do Add(name) end
+	local media = SharedMedia()
+	for _, name in ipairs(media and media:List("font") or {}) do Add(name) end
+	table.sort(names)
+	return names
+end
+
+local probe
+
+-- The file of the font for stacks and time: the chosen one, or the client's own while none is chosen, its addon
+-- is gone or the client cannot load it (text without a font raises errors).
+local function FontFile()
+	local default = GameFontNormal and GameFontNormal:GetFont() or "Fonts\\FRIZQT__.TTF"
+	local name = ns.db.font
+	if name == "" then return default end
+	local media = SharedMedia()
+	local file = media and media:Fetch("font", name, true) or GAME_FONTS[name]
+	if not file then return default end
+	probe = probe or UIParent:CreateFontString(nil, "ARTWORK")
+	local ok, loaded = pcall(probe.SetFont, probe, file, 12, "OUTLINE")
+	return ok and loaded ~= false and file or default
+end
+ns.FontFile = FontFile
 
 -- Calls a method that may not exist or may be refused on this client.
 local function Safe(object, method, ...)
@@ -87,8 +128,14 @@ function ns.CreateHUD()
 		GameTooltip:SetText(entry.label, 1, 0.82, 0)
 		for _, member in ipairs(entry.members or {}) do GameTooltip:AddLine(member, 0.8, 0.8, 0.8) end
 		GameTooltip:AddLine(L["Lit: on the target. Dark: missing."], 1, 1, 1, true)
+		GameTooltip:AddLine(L["Alt + click: tell the group it is missing"], 0.5, 0.8, 1)
 		if not ns.db.locked then GameTooltip:AddLine(L["Shift + drag: move"], 0.5, 0.8, 1) end
 		GameTooltip:Show()
+	end
+
+	-- The addon cannot know which icons are lit, so the player decides: nothing is said without the click.
+	local function IconClick(self, mouseButton)
+		if mouseButton == "LeftButton" and IsAltKeyDown() and self.entry then ns.AnnounceMissing(self.entry) end
 	end
 
 	local function CreateIcon()
@@ -96,6 +143,7 @@ function ns.CreateHUD()
 		button:RegisterForDrag("LeftButton")
 		button:SetScript("OnDragStart", StartMove)
 		button:SetScript("OnDragStop", StopMove)
+		button:SetScript("OnClick", IconClick)
 		button:SetScript("OnEnter", IconEnter)
 		button:SetScript("OnLeave", GameTooltip_Hide)
 
