@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0
+
+- Alt + click on an icon tells your raid or party that the debuff is missing on the target. The addon cannot see in
+  combat which debuffs are up, so it never writes on its own: you look at the frame and click.
+- The font of the stacks and the time can be chosen in the options: the game's own fonts and, if another addon brings
+  LibSharedMedia, every font registered there.
+
 ## 2.7.0
 
 - Scorpid Sting and Insect Swarm are in the list. Both lower the target's chance to hit by 2%. They are off until
