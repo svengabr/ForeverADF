@@ -6,10 +6,13 @@ local GOLD = { 1, 0.82, 0 }
 local ROWS_PER_COLUMN = 15
 local ROW_HEIGHT = 22
 local COLUMN_WIDTH = 315
+local LIST_X, LIST_Y = 270, 66 -- the checklist's corner in the window
 
 local window
 local checks, sliders, debuffRows = {}, {}, {}
 local fontDropdown, fontSample
+local orderReset
+local drag = {} -- entry: the debuff being dragged, before: the place it would go to, endedAt: when the last drag ended
 
 local BACKDROP = {
 	bgFile = "Interface\\Buttons\\WHITE8x8",
@@ -106,14 +109,73 @@ end
 -- The debuff checklist
 -------------------------------------------------------------------------------
 
+-- Where the mouse would drop the dragged debuff: its new place in the list, and the column and line to mark.
+local function DropPlace()
+	local scale = window:GetEffectiveScale()
+	local x, y = GetCursorPosition()
+	x, y = x / scale - window:GetLeft(), window:GetTop() - y / scale
+	if x < LIST_X - 20 or x > window:GetWidth() or y < 0 or y > window:GetHeight() then return nil end
+	local count = math.min(#ns.entries, ns.MAX_ENTRIES)
+	local column = math.max(0, math.min(1, math.floor((x - LIST_X) / COLUMN_WIDTH)))
+	local line = math.max(0, math.min(ROWS_PER_COLUMN, math.floor((y - LIST_Y) / ROW_HEIGHT + 0.5)))
+	if column * ROWS_PER_COLUMN + line > count then -- below the last debuff
+		column = math.floor((count - 1) / ROWS_PER_COLUMN)
+		line = count - column * ROWS_PER_COLUMN
+	end
+	return column * ROWS_PER_COLUMN + line + 1, column, line
+end
+
+local function DragUpdate()
+	local column, line
+	drag.before, column, line = DropPlace()
+	drag.marker:SetShown(drag.before ~= nil)
+	if drag.before then
+		drag.marker:ClearAllPoints()
+		drag.marker:SetPoint("TOPLEFT", LIST_X + column * COLUMN_WIDTH, -LIST_Y + 2 - line * ROW_HEIGHT)
+	end
+end
+
+local function DragStart(row)
+	if not row.entry then return end
+	if not drag.marker then
+		drag.marker = CreateFrame("Frame", nil, window)
+		drag.marker:SetSize(COLUMN_WIDTH - 20, 2)
+		drag.marker:SetFrameLevel(window:GetFrameLevel() + 10)
+		local line = drag.marker:CreateTexture(nil, "OVERLAY")
+		line:SetAllPoints()
+		line:SetColorTexture(unpack(GOLD))
+	end
+	GameTooltip:Hide()
+	drag.entry = row.entry
+	row:SetAlpha(0.4)
+	row:SetScript("OnUpdate", DragUpdate)
+	DragUpdate()
+end
+
+-- drop: false when the window closed under the drag
+local function DragEnd(row, drop)
+	local entry, before = drag.entry, drag.before
+	if not entry then return end
+	drag.entry, drag.before, drag.endedAt = nil, nil, GetTime()
+	drag.marker:Hide()
+	row:SetScript("OnUpdate", nil)
+	row:SetAlpha(1)
+	if drop and before then ns.MoveEntry(entry.key, before) end
+	ns.RefreshOptions()
+end
+
 local function DebuffRow(parent, index)
 	local row = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
 	row:SetSize(20, 20)
 	local column = math.floor((index - 1) / ROWS_PER_COLUMN)
 	local line = (index - 1) % ROWS_PER_COLUMN
-	row:SetPoint("TOPLEFT", 270 + column * COLUMN_WIDTH, -66 - line * ROW_HEIGHT)
+	row:SetPoint("TOPLEFT", LIST_X + column * COLUMN_WIDTH, -LIST_Y - line * ROW_HEIGHT)
 	row:SetHitRectInsets(0, -(COLUMN_WIDTH - 26), 0, 0)
 	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	row:RegisterForDrag("LeftButton")
+	row:SetScript("OnDragStart", DragStart)
+	row:SetScript("OnDragStop", function(self) DragEnd(self, true) end)
+	row:SetScript("OnHide", function(self) DragEnd(self, false) end)
 
 	row.icon = row:CreateTexture(nil, "ARTWORK")
 	row.icon:SetSize(16, 16)
@@ -129,6 +191,10 @@ local function DebuffRow(parent, index)
 	row:SetScript("OnClick", function(self, mouseButton)
 		local entry = self.entry
 		if not entry then return end
+		if drag.entry or drag.endedAt == GetTime() then -- letting go after a drag is not a click
+			self:SetChecked(ns.IsEnabled(entry.key))
+			return
+		end
 		if mouseButton == "RightButton" then
 			self:SetChecked(ns.IsEnabled(entry.key)) -- the click toggled the box; put it back
 			if entry.custom and ns.RemoveCustom(entry.key) then
@@ -141,7 +207,7 @@ local function DebuffRow(parent, index)
 	end)
 	row:SetScript("OnEnter", function(self)
 		local entry = self.entry
-		if not entry then return end
+		if not entry or drag.entry then return end
 		GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT", COLUMN_WIDTH - 30, 0)
 		GameTooltip:SetText(entry.label, 1, 0.82, 0)
 		for _, member in ipairs(entry.members or {}) do GameTooltip:AddLine(member, 0.8, 0.8, 0.8) end
@@ -251,7 +317,18 @@ local function Build()
 	add:SetPoint("LEFT", input, "RIGHT", 6, 0)
 
 	-- Right column
-	Heading(window, L["Tracked debuffs"], 270, -44)
+	local listHeading = Heading(window, L["Tracked debuffs"], LIST_X, -44)
+	orderReset = Button(window, L["Default order"], 150, function()
+		ns.ResetOrder()
+		ns.RefreshOptions()
+	end)
+	orderReset:SetPoint("TOPRIGHT", -16, -38)
+	local hint = window:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+	hint:SetPoint("LEFT", listHeading, "RIGHT", 12, 0)
+	hint:SetPoint("RIGHT", orderReset, "LEFT", -8, 0)
+	hint:SetJustifyH("LEFT")
+	hint:SetWordWrap(false)
+	hint:SetText(L["Drag a debuff to change the order of the icons."])
 
 	-- Below the checklist
 	local fontLabel = window:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
@@ -299,6 +376,7 @@ function ns.RefreshOptions()
 	end
 	fontDropdown:GenerateMenu()
 	RefreshFontSample()
+	orderReset:SetEnabled(#db.order > 0)
 
 	for index, entry in ipairs(ns.entries) do
 		if index > ns.MAX_ENTRIES then break end

@@ -16,6 +16,7 @@ read_globals = {
 	"GameFontNormal",
 	"GameTooltip",
 	"GameTooltip_Hide",
+	"GetCursorPosition",
 	"GetLocale",
 	"AuraContainerSortMethod",
 	"GetTime",

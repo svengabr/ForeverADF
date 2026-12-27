@@ -32,6 +32,7 @@ local DEFAULTS = {
 	mergeHit = false, -- one icon for Scorpid Sting and Insect Swarm (ns.GROUPS)
 	debuffs = {}, -- [key] = true/false, overrides the default of the entry
 	custom = {}, -- list of { id = number }: the player's own debuffs
+	order = {}, -- list of keys: the order the player dragged the debuffs into, empty for the built-in one
 }
 
 local QUESTION_MARK = "Interface\\Icons\\INV_Misc_QuestionMark"
@@ -97,7 +98,7 @@ end
 -- Debuff list
 -------------------------------------------------------------------------------
 
-ns.entries = {} -- every known debuff, built-in first, then the player's own
+ns.entries = {} -- every known debuff in display order: the player's, or built-in first, then the player's own
 ns.visible = {} -- the enabled ones, in display order
 ns.byKey = {}
 local idOwner = {} -- [spell id] = key
@@ -112,6 +113,33 @@ end
 function ns.SetEnabled(key, enabled)
 	ns.db.debuffs[key] = enabled and true or false
 	ns.Refresh()
+end
+
+-- The entries in the player's order. One without a saved place goes to the end if it is the player's own, and
+-- behind its built-in neighbour if an update brought it.
+local function Ordered(entries, byKey)
+	if #ns.db.order == 0 then return entries end
+	local ordered, placed = {}, {}
+	for _, key in ipairs(ns.db.order) do
+		if byKey[key] and not placed[key] then
+			placed[key] = true
+			ordered[#ordered + 1] = byKey[key]
+		end
+	end
+	local previous
+	for _, entry in ipairs(entries) do
+		if not placed[entry.key] then
+			local at = entry.custom and #ordered + 1 or 1
+			if not entry.custom then
+				for index, other in ipairs(ordered) do
+					if other == previous then at = index + 1 end
+				end
+			end
+			table.insert(ordered, at, entry)
+		end
+		previous = entry
+	end
+	return ordered
 end
 
 -- (Re)builds the list of debuffs. Runs at login and whenever the player's own list changes.
@@ -146,38 +174,10 @@ function ns.BuildIndex()
 		if owner then
 			if ns.db.debuffs["id:" .. id] ~= false and ns.db.debuffs[owner] == nil then ns.db.debuffs[owner] = true end
 			ns.db.debuffs["id:" .. id] = nil
+			for place, key in ipairs(ns.db.order) do
+				if key == "id:" .. id then ns.db.order[place] = owner end
+			end
 			table.remove(ns.db.custom, index)
-		end
-	end
-
-	for _, group in ipairs(ns.GROUPS) do
-		if ns.db[group.option] then
-			local merged = { key = group.key, default = true, ids = {}, members = {} }
-			local at
-			for _, memberKey in ipairs(group.members) do
-				local member = byKey[memberKey]
-				if member then
-					for index, entry in ipairs(entries) do
-						if entry == member then
-							at = math.min(at or index, index)
-							table.remove(entries, index)
-							break
-						end
-					end
-					byKey[memberKey] = nil
-					merged.icon = merged.icon or member.icon
-					merged.members[#merged.members + 1] = member.label
-					for _, id in ipairs(member.ids) do
-						merged.ids[#merged.ids + 1] = id
-						idOwner[id] = group.key
-					end
-				end
-			end
-			if at then
-				merged.label = L[group.label]
-				table.insert(entries, at, merged)
-				byKey[group.key] = merged
-			end
 		end
 	end
 
@@ -195,6 +195,41 @@ function ns.BuildIndex()
 		end
 	end
 
+	-- before the groups: the order is kept per debuff, and a shared icon stands where the first of its debuffs does
+	entries = Ordered(entries, byKey)
+
+	for _, group in ipairs(ns.GROUPS) do
+		if ns.db[group.option] then
+			local merged = { key = group.key, default = true, ids = {}, members = {}, memberKeys = {} }
+			local at
+			for _, memberKey in ipairs(group.members) do
+				local member = byKey[memberKey]
+				if member then
+					for index, entry in ipairs(entries) do
+						if entry == member then
+							at = math.min(at or index, index)
+							table.remove(entries, index)
+							break
+						end
+					end
+					byKey[memberKey] = nil
+					merged.icon = merged.icon or member.icon
+					merged.members[#merged.members + 1] = member.label
+					merged.memberKeys[#merged.memberKeys + 1] = memberKey
+					for _, id in ipairs(member.ids) do
+						merged.ids[#merged.ids + 1] = id
+						idOwner[id] = group.key
+					end
+				end
+			end
+			if at then
+				merged.label = L[group.label]
+				table.insert(entries, at, merged)
+				byKey[group.key] = merged
+			end
+		end
+	end
+
 	ns.entries, ns.byKey = entries, byKey
 	ns.BuildVisible()
 end
@@ -205,6 +240,39 @@ function ns.BuildVisible()
 		if ns.IsEnabled(entry.key) then visible[#visible + 1] = entry end
 	end
 	ns.visible = visible
+end
+
+-- Shows the list after its order changed. In combat the client's slots cannot be moved, and the addon's icons must
+-- not move without them, so the frame follows after the fight.
+local function Reordered()
+	ns.BuildIndex()
+	if ns.HUD and InCombatLockdown and InCombatLockdown() then
+		ns.HUD.pendingLayout = true
+	else
+		ns.Refresh()
+	end
+end
+
+-- Moves a debuff in front of the one that is now at place `before` (#ns.entries + 1: to the end).
+function ns.MoveEntry(key, before)
+	local moved = ns.byKey[key]
+	if not moved then return end
+	local order = {}
+	local function Add(entry)
+		for _, entryKey in ipairs(entry.memberKeys or { entry.key }) do order[#order + 1] = entryKey end
+	end
+	for index, entry in ipairs(ns.entries) do
+		if index == before then Add(moved) end
+		if entry ~= moved then Add(entry) end
+	end
+	if before > #ns.entries then Add(moved) end
+	ns.db.order = order
+	Reordered()
+end
+
+function ns.ResetOrder()
+	ns.db.order = {}
+	Reordered()
 end
 
 -- Client names of the debuffs in a group of ns.GROUPS, for the tooltip of its option.

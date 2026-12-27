@@ -12,6 +12,7 @@ It is a small grid of icons. An icon is lit while the debuff is on your target a
 
 - If your target is friendly, the frame shows what that player is attacking. A healer who has the tank targeted sees the boss's debuffs.
 - You pick which debuffs are tracked, how big the icons are and how many sit in a row. Anything that isn't in the list you add by spell ID.
+- The icons stand in the order you want: drag the debuffs in the options, for example to have the tank's debuffs next to each other.
 - Debuffs that do the same job can share one icon, which lights up when any of them is on the target: Sunder Armor
   and Expose Armor, Faerie Fire and Curse of Recklessness, Scorpid Sting and Insect Swarm, and Demoralizing Shout,
   Demoralizing Roar and Curse of Weakness. Each pair or trio has its own option.
