@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0
+
+- The icons stand in the order you want: drag a debuff to its new place in the list of the options, for example to
+  have Sunder Armor, Demoralizing Shout and Thunder Clap next to each other. "Default order" puts them back. In
+  combat the icons keep their places and move after the fight. Thanks to Jayolol for the idea!
+
 ## 2.8.0
 
 - Alt + click on an icon tells your raid or party that the debuff is missing on the target. The addon cannot see in
