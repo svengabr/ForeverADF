@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.10.0
+
+- The growth direction can be changed: new rows go down or up, the icons of a row to the right or to the left. With
+  "Up" the frame fits above the target frame. The first icon now keeps its place when you tick more debuffs; until
+  now the whole frame moved. Your frame stays where it is.
+- The time left has a size of its own (50 to 200%) and a position: at the top, center or bottom of the icon, or above
+  or below it. Thanks to os18991 for both ideas!
+
 ## 2.9.0
 
 - The icons stand in the order you want: drag a debuff to its new place in the list of the options, for example to
