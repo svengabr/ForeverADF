@@ -15,7 +15,8 @@ On Forever only the debuff half of aDF is possible (see "Client facts"), so this
 - `Core.lua` – namespace (`ForeverADF` global = `ns`), saved variables, the debuff list (`ns.BuildIndex`), which
   unit is shown (`ns.Update`), slash command.
 - `Frame.lua` – the frame on screen (`ns.HUD`): per debuff a dimmed icon of the addon and, on top, a slot of
-  the client's aura container. `Layout` runs after option changes.
+  the client's aura container. `Layout` runs after option changes. `db.x, db.y` is the middle of the first icon
+  (`db.anchored`); saves from before 2.10.0 hold the middle of the frame and are converted once in `ApplyPosition`.
 - `Options.lua` – the options window, built on first use.
 - `CreatorTooltip.lua` – a line in the tooltips of the creator's characters, listed there by GUID.
 

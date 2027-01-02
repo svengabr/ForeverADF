@@ -15,10 +15,15 @@ ns.MAX_ENTRIES = 30 -- what the options window has room for (two columns of 15)
 
 local DEFAULTS = {
 	enabled = true,
-	x = 0, y = -160,
+	x = 0, y = -160, -- from the middle of the screen; see anchored
+	anchored = false, -- x, y: false = the middle of the frame (before 2.10.0, and after a reset), true = the first icon
 	iconSize = 30,
 	perRow = 7,
+	growUp = false, -- new rows above the first one instead of below
+	growLeft = false, -- the icons of a row from right to left
 	showTimers = true,
+	timerSize = 100, -- percent of the size that fits the icons
+	timerPos = "top", -- in the icon: "top", "center", "bottom"; outside: "above", "below"
 	showSpiral = false,
 	font = "", -- name of the font for stacks and time (ns.FontNames), "" for the client's own
 	hideOOC = false,
@@ -371,7 +376,7 @@ function ns.Refresh()
 end
 
 function ns.ResetPosition()
-	ns.db.x, ns.db.y = DEFAULTS.x, DEFAULTS.y
+	ns.db.x, ns.db.y, ns.db.anchored = DEFAULTS.x, DEFAULTS.y, false
 	if ns.HUD then ns.HUD:ApplyPosition() end
 end
 

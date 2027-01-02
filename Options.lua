@@ -9,7 +9,7 @@ local COLUMN_WIDTH = 315
 local LIST_X, LIST_Y = 270, 66 -- the checklist's corner in the window
 
 local window
-local checks, sliders, debuffRows = {}, {}, {}
+local checks, sliders, choices, debuffRows = {}, {}, {}, {}
 local fontDropdown, fontSample
 local orderReset
 local drag = {} -- entry: the debuff being dragged, before: the place it would go to, endedAt: when the last drag ended
@@ -61,7 +61,8 @@ local function Check(parent, key, text, x, y, tooltip, onChange)
 	return box
 end
 
-local function Slider(parent, key, text, low, high, x, y)
+-- suffix: behind the number, such as a percent sign
+local function Slider(parent, key, text, low, high, x, y, suffix)
 	local slider = CreateFrame("Slider", nil, parent)
 	slider:SetOrientation("HORIZONTAL")
 	slider:SetSize(200, 16)
@@ -84,10 +85,10 @@ local function Slider(parent, key, text, low, high, x, y)
 	slider:SetMinMaxValues(low, high)
 	slider:SetValueStep(1)
 	if slider.SetObeyStepOnDrag then slider:SetObeyStepOnDrag(true) end
-	slider.text = text
+	slider.text = text:gsub("%%", "%%%%") .. ": |cffffffff%d" .. (suffix or ""):gsub("%%", "%%%%") .. "|r"
 	slider:SetScript("OnValueChanged", function(self, value)
 		value = math.floor(value + 0.5)
-		self.label:SetText(("%s: |cffffffff%d|r"):format(self.text, value))
+		self.label:SetText(self.text:format(value))
 		if ns.db[key] ~= value then
 			ns.db[key] = value
 			ns.Refresh()
@@ -95,6 +96,26 @@ local function Slider(parent, key, text, low, high, x, y)
 	end)
 	sliders[key] = slider
 	return slider
+end
+
+-- A dropdown for an option with a few fixed values: options is a list of { value, text }.
+local function Choice(parent, key, text, options, x, y)
+	local label = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+	label:SetPoint("TOPLEFT", x, y)
+	label:SetText(text)
+	local dropdown = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
+	dropdown:SetPoint("TOPLEFT", label, "BOTTOMLEFT", -2, -6)
+	dropdown:SetWidth(190)
+	local function IsChosen(value) return ns.db[key] == value end
+	local function Choose(value)
+		ns.db[key] = value
+		ns.Refresh()
+	end
+	dropdown:SetupMenu(function(_, root)
+		for _, option in ipairs(options) do root:CreateRadio(option[2], IsChosen, Choose, option[1]) end
+	end)
+	choices[key] = dropdown
+	return dropdown
 end
 
 local function Button(parent, text, width, onClick)
@@ -224,13 +245,13 @@ end
 
 local function RefreshFontSample()
 	fontSample:SetFont(ns.FontFile(), 18, "OUTLINE")
-	fontSample:SetText("1 2 3 4 5 6 7 8 9 0")
+	fontSample:SetText("1 2 3 4 5")
 end
 
 local function Build()
 	window = CreateFrame("Frame", "ForeverADFOptions", UIParent, "BackdropTemplate")
 	window:Hide()
-	window:SetSize(900, 524)
+	window:SetSize(900, 566)
 	window:SetPoint("CENTER")
 	window:SetFrameStrata("DIALOG")
 	window:SetToplevel(true)
@@ -353,6 +374,17 @@ local function Build()
 		for _, name in ipairs(ns.FontNames()) do root:CreateRadio(name, IsChosen, Choose, name) end
 	end)
 
+	Slider(window, "timerSize", L["Size of the time"], 50, 200, 680, -420, "%")
+	Choice(window, "growUp", L["Rows grow"], { { false, L["Down"] }, { true, L["Up"] } }, 274, -474)
+	Choice(window, "growLeft", L["Icons grow"], { { false, L["To the right"] }, { true, L["To the left"] } }, 480, -474)
+	Choice(window, "timerPos", L["Position of the time"], {
+		{ "top", L["Top"] },
+		{ "center", L["Center"] },
+		{ "bottom", L["Bottom"] },
+		{ "above", L["Above the icon"] },
+		{ "below", L["Below the icon"] },
+	}, 686, -474)
+
 	-- Bottom
 	local done = Button(window, L["Close"], 110, function() window:Hide() end)
 	done:SetPoint("BOTTOMRIGHT", -16, 14)
@@ -371,10 +403,11 @@ function ns.RefreshOptions()
 		box:SetChecked(db[key] and true or false)
 	end
 	for key, slider in pairs(sliders) do
-		slider.label:SetText(("%s: |cffffffff%d|r"):format(slider.text, db[key]))
+		slider.label:SetText(slider.text:format(db[key]))
 		slider:SetValue(db[key])
 	end
 	fontDropdown:GenerateMenu()
+	for _, dropdown in pairs(choices) do dropdown:GenerateMenu() end
 	RefreshFontSample()
 	orderReset:SetEnabled(#db.order > 0)
 

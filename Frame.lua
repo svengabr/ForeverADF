@@ -54,6 +54,27 @@ local function FontFile()
 end
 ns.FontFile = FontFile
 
+-- The remaining time on an icon: its font size, and where it stands.
+local TIMER_POINTS = {
+	top = { "TOP", "TOP", 0, -1 },
+	center = { "CENTER", "CENTER", 0, 0 },
+	bottom = { "BOTTOMLEFT", "BOTTOMLEFT", 2, 1 }, -- the stacks are at the bottom right
+	above = { "BOTTOM", "TOP", 0, 1 },
+	below = { "TOP", "BOTTOM", 0, -1 },
+}
+
+local function TimerFontSize()
+	local fitting = math.max(8, math.floor(ns.db.iconSize * 0.36))
+	return math.max(6, math.floor(fitting * ns.db.timerSize / 100 + 0.5))
+end
+
+function ns.StyleTimer(timer, parent, font)
+	local point = TIMER_POINTS[ns.db.timerPos] or TIMER_POINTS.top
+	timer:SetFont(font, TimerFontSize(), "OUTLINE")
+	timer:ClearAllPoints()
+	timer:SetPoint(point[1], parent, point[2], point[3], point[4])
+end
+
 -- Calls a method that may not exist or may be refused on this client.
 local function Safe(object, method, ...)
 	local func = object and object[method]
@@ -112,7 +133,9 @@ function ns.CreateHUD()
 		local x, y = hud:GetCenter()
 		local ux, uy = UIParent:GetCenter()
 		if x and ux then
-			ns.db.x, ns.db.y = math.floor(x - ux + 0.5), math.floor(y - uy + 0.5)
+			local dx, dy = hud:FirstIconOffset()
+			ns.db.x, ns.db.y = math.floor(x - ux + dx + 0.5), math.floor(y - uy + dy + 0.5)
+			ns.db.anchored = true
 		end
 		hud:ApplyPosition()
 	end
@@ -201,8 +224,7 @@ function ns.CreateHUD()
 		Safe(frame, "SetApplicationCount", frame.Count, {})
 
 		frame.Timer = frame.Text:CreateFontString(nil, "OVERLAY")
-		frame.Timer:SetFont(FontFile(), 10, "OUTLINE")
-		frame.Timer:SetPoint("TOP", 0, -1)
+		ns.StyleTimer(frame.Timer, frame.Text, FontFile())
 		frame.Timer:SetTextColor(1, 0.9, 0.4)
 		local formatter = DurationFormatter()
 		if formatter then Safe(frame, "SetDurationText", frame.Timer, { textFormatter = formatter }) end
@@ -253,9 +275,42 @@ function ns.CreateHUD()
 	-- Layout
 	---------------------------------------------------------------------------
 
+	-- The grid starts at one corner of the frame, and the first icon keeps its place on the screen whatever comes
+	-- or goes behind it. pad: room between that corner and the first icon, for a time that stands outside.
+	function hud:SetGrid(count)
+		local db = ns.db
+		local size = db.iconSize
+		local outside = db.showTimers and (db.timerPos == "above" or db.timerPos == "below")
+		local gap = outside and TimerFontSize() + 3 or 0
+		local grid = {
+			corner = (db.growUp and "BOTTOM" or "TOP") .. (db.growLeft and "RIGHT" or "LEFT"),
+			right = db.growLeft and -1 or 1, -- the way the icons of a row go
+			up = db.growUp and 1 or -1, -- the way the rows go
+			pitch = size + gap,
+			pad = db.timerPos == (db.growUp and "below" or "above") and gap or 0,
+			width = size * db.perRow,
+		}
+		grid.height = math.max(1, math.ceil(count / db.perRow)) * grid.pitch
+		self.grid = grid
+		self:SetSize(grid.width, grid.height)
+		return grid
+	end
+
+	-- From the middle of the frame to the middle of the first icon
+	function hud:FirstIconOffset()
+		local grid, half = self.grid, ns.db.iconSize / 2
+		return -grid.right * (grid.width / 2 - half), -grid.up * (grid.height / 2 - grid.pad - half)
+	end
+
 	function hud:ApplyPosition()
+		local db, grid = ns.db, self.grid
+		if not db.anchored then
+			local dx, dy = self:FirstIconOffset()
+			db.x, db.y, db.anchored = db.x + dx, db.y + dy, true
+		end
+		local half = db.iconSize / 2
 		self:ClearAllPoints()
-		self:SetPoint("CENTER", UIParent, "CENTER", ns.db.x, ns.db.y)
+		self:SetPoint(grid.corner, UIParent, "CENTER", db.x - grid.right * half, db.y - grid.up * (half + grid.pad))
 	end
 
 	-- Sizes and places everything; runs after an option changed.
@@ -264,13 +319,11 @@ function ns.CreateHUD()
 		local size, perRow = db.iconSize, db.perRow
 		local font = FontFile()
 		local count = #ns.visible
-		local rows = math.max(1, math.ceil(count / perRow))
+		local grid = self:SetGrid(count)
 		local mouse = not db.clickThrough
 		local lockdown = InCombatLockdown and InCombatLockdown()
 		local used = {}
 		self.pendingLayout = nil
-
-		self:SetSize(size * perRow, rows * size)
 
 		for index, entry in ipairs(ns.visible) do
 			local button = self.icons[index]
@@ -280,11 +333,11 @@ function ns.CreateHUD()
 			end
 			local row = math.floor((index - 1) / perRow)
 			local column = (index - 1) % perRow
-			local x, y = column * size, -(row * size)
+			local x, y = grid.right * column * size, grid.up * (grid.pad + row * grid.pitch)
 			button.entry = entry
 			button:SetSize(size, size)
 			button:ClearAllPoints()
-			button:SetPoint("TOPLEFT", self, "TOPLEFT", x, y)
+			button:SetPoint(grid.corner, self, grid.corner, x, y)
 			button:EnableMouse(mouse)
 			button.icon:SetTexture(entry.icon)
 			button:Show()
@@ -298,12 +351,12 @@ function ns.CreateHUD()
 				pcall(function()
 					slot:SetSize(size, size)
 					slot:ClearAllPoints()
-					slot:SetPoint("TOPLEFT", self, "TOPLEFT", x, y)
+					slot:SetPoint(grid.corner, self, grid.corner, x, y)
 					slot.Count:SetFont(font, math.max(9, math.floor(size * 0.45)), "OUTLINE")
-					slot.Timer:SetFont(font, math.max(8, math.floor(size * 0.36)), "OUTLINE")
 					slot.Timer:SetShown(db.showTimers)
 					-- the client shows and hides the spiral itself, so the option only makes it see-through
 					slot.Spiral:SetAlpha(db.showSpiral and 1 or 0)
+					ns.StyleTimer(slot.Timer, slot.Text, font)
 				end)
 			end
 		end

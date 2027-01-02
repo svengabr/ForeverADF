@@ -42,7 +42,6 @@ local function Demo(on)
 			button.count = button:CreateFontString(nil, "OVERLAY")
 			button.count:SetPoint("BOTTOMRIGHT", -1, 1)
 			button.timer = button:CreateFontString(nil, "OVERLAY")
-			button.timer:SetPoint("TOP", 0, -1)
 			button.timer:SetTextColor(1, 0.9, 0.4)
 			button.spiral = CreateFrame("Cooldown", nil, button, "CooldownFrameTemplate")
 			button.spiral:SetPoint("TOPLEFT", 1, -1)
@@ -59,7 +58,7 @@ local function Demo(on)
 			button.timer:SetParent(text)
 		end
 		button.count:SetFont(font, math.max(9, math.floor(size * 0.45)), "OUTLINE")
-		button.timer:SetFont(font, math.max(8, math.floor(size * 0.36)), "OUTLINE")
+		ns.StyleTimer(button.timer, button, font)
 		local demo = on and button.entry and DEMO[button.entry.key]
 		if demo then
 			button.icon:SetDesaturated(false)

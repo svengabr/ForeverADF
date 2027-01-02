@@ -17,6 +17,8 @@ It is a small grid of icons. An icon is lit while the debuff is on your target a
   and Expose Armor, Faerie Fire and Curse of Recklessness, Scorpid Sting and Insect Swarm, and Demoralizing Shout,
   Demoralizing Roar and Curse of Weakness. Each pair or trio has its own option.
 - Lit icons show stacks and the time left, as a number, a cooldown spiral or both.
+- New rows go down or up and the icons to the right or to the left, so the frame also fits above your target frame. The first icon always keeps its place.
+- The time left can be smaller or bigger and stand at the top, center or bottom of the icon, or above or below it.
 - The font of the stacks and the time is yours to choose: the game's own fonts and, if another addon brings LibSharedMedia, every font registered there.
 - Alt + click on an icon tells your raid or party that the debuff is missing. It only writes when you click.
 - The frame can hide itself out of combat, outside of a group or without a target.
